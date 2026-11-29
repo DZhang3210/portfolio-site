@@ -23,9 +23,9 @@ const ProjectCard = ({ media, title, desc, tags, site, siteLabel = "Visit site",
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: (index % 2) * 0.15 }}
-      className={`group relative flex flex-col border rounded-2xl p-3 border-slate-300 gap-4 transition duration-300 ${
+      className={`group relative flex flex-col border rounded-2xl p-3 border-slate-300 dark:border-slate-700 gap-4 transition duration-300 ${
         primary
-          ? "hover:border-blue-900/40 hover:shadow-[0_12px_32px_-4px_rgba(30,58,138,0.55)] focus-within:ring-2 focus-within:ring-blue-900/50"
+          ? "hover:border-blue-900/40 dark:hover:border-blue-400/50 hover:shadow-[0_12px_32px_-4px_rgba(30,58,138,0.55)] focus-within:ring-2 focus-within:ring-blue-900/50 dark:focus-within:ring-blue-400/60"
           : ""
       }`}
       {...rest}
@@ -77,21 +77,21 @@ const ProjectCard = ({ media, title, desc, tags, site, siteLabel = "Visit site",
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <div className="text-2xl font-semibold">{title}</div>
           {badge && (
-            <span className="whitespace-nowrap text-xs font-medium uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5">
+            <span className="whitespace-nowrap text-xs font-medium uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 dark:text-amber-300 dark:bg-amber-950/40 dark:border-amber-800 rounded-full px-2 py-0.5">
               {badge}
             </span>
           )}
           {label && (
-            <span className="whitespace-nowrap text-xs font-medium uppercase tracking-wider text-blue-900 bg-blue-50 border border-blue-200 rounded-full px-2 py-0.5">
+            <span className="whitespace-nowrap text-xs font-medium uppercase tracking-wider text-blue-900 dark:text-blue-300 bg-blue-50 border border-blue-200 dark:bg-blue-950/50 dark:border-blue-800 rounded-full px-2 py-0.5">
               {label}
             </span>
           )}
         </div>
-        <p className="text-gray-700">{desc}</p>
+        <p className="text-gray-700 dark:text-slate-300">{desc}</p>
 
         {/* Touch screens can't hover, so show the links plainly there */}
         {(site || code) && (
-          <div className="hidden [@media(hover:none)]:flex relative z-20 gap-5 text-sm font-semibold text-blue-900">
+          <div className="hidden [@media(hover:none)]:flex relative z-20 gap-5 text-sm font-semibold text-blue-900 dark:text-blue-300">
             {site && (
               <a href={site} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1">
                 {siteLabel} <ArrowUpRight className="w-4 h-4" />

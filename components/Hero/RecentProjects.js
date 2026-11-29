@@ -88,7 +88,7 @@ const RecentProjects = () => {
         aria-hidden={!collapsed}
       >
         <div className="absolute inset-0 backdrop-blur-[3px] [mask-image:linear-gradient(to_bottom,transparent,black_60%)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/0 via-white/80 to-white" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/0 via-white/80 to-white dark:from-background/0 dark:via-background/80 dark:to-background" />
         <button
           type="button"
           onClick={() => {
@@ -98,7 +98,7 @@ const RecentProjects = () => {
             setTimeout(() => setOpened(true), 800);
           }}
           tabIndex={collapsed ? 0 : -1}
-          className="relative flex items-center gap-1.5 px-5 py-2 rounded-full bg-white border border-slate-300 text-gray-700 font-medium shadow-sm hover:border-blue-900/40 hover:shadow-[0_6px_20px_-4px_rgba(30,58,138,0.45)] transition duration-300"
+          className="relative flex items-center gap-1.5 px-5 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-gray-700 dark:text-slate-300 font-medium shadow-sm hover:border-blue-900/40 dark:hover:border-blue-400/50 hover:shadow-[0_6px_20px_-4px_rgba(30,58,138,0.45)] transition duration-300"
         >
           Show more
           <ChevronDown className="w-4 h-4" />
