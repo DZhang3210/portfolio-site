@@ -3,7 +3,7 @@
 
 <h2>The data</h2>
 <p>I used two open datasets, <a href="https://overturemaps.org/">Overture Maps</a> and <a href="https://opensource.foursquare.com/os-places/">Foursquare Open Source Places</a>. Overture&rsquo;s bridge files link each Overture place to its Foursquare record, which gives pairs of addresses for the same place written by two different sources (Connecticut only).</p>
-<figure><img src="/writing/address-matching/data-pipeline.svg" alt="Data pipeline: two open datasets, linked with Overture's bridge files, cleaned, split by ZIP code, doubtful pairs set aside, duplicates removed, then non-matches added at 1:9"><figcaption>How the dataset is built. Details of each step are in the <a href="https://github.com/DZhang3210/address-matching-by-pair-type/blob/main/paper/address-matching-by-pair-type.pdf">full write-up</a>.</figcaption></figure>
+<figure><img src="/writing/address-matching/data-pipeline.svg" alt="Data pipeline: two open datasets, linked with Overture's bridge files, cleaned, split by ZIP code, doubtful pairs set aside, duplicates removed, then non-matches added at 1:9"><figcaption>How the dataset is built. Details of each step are in the <a href="/writing/address-matching/paper" target="_blank" rel="noopener noreferrer">full write-up</a>.</figcaption></figure>
 
 <p>Then the negatives, the pairs that are <em>not</em> the same place. Random pairs are too easy, so I built several kinds, listed below. The two hard pair types are the non-identical matches and the look-alike streets; the models differ only on these. The dataset has a 1:9 ratio of matches to non-matches, and to avoid data leakage, each ZIP code belongs to only one of the train, validation and test splits.</p>
 <div class="table-scroll"><table>
@@ -372,7 +372,7 @@
 <p>Scoring by pair type is what showed this. A single overall number would say the trees beat the transformers; split by pair type, the neural models handle look-alike streets as well as the trees, and the gap is the missing-number pairs.</p>
 <h2>Everything is public</h2>
 <ul>
-<li><strong>Paper (PDF):</strong> <a href="https://github.com/DZhang3210/address-matching-by-pair-type/blob/main/paper/address-matching-by-pair-type.pdf">address-matching-by-pair-type.pdf</a></li>
+<li><strong>Paper (PDF):</strong> <a href="/writing/address-matching/paper" target="_blank" rel="noopener noreferrer">address-matching-by-pair-type.pdf</a></li>
 <li><strong>Code:</strong> <a href="https://github.com/DZhang3210/address-matching-by-pair-type">github.com/DZhang3210/address-matching-by-pair-type</a>, including a notebook that reproduces every table</li>
 <li><strong>Trained models:</strong> <a href="https://huggingface.co/zhangdav/address-matching-by-pair-type">huggingface.co/zhangdav/address-matching-by-pair-type</a></li>
 <li><strong>Dataset:</strong> <a href="https://huggingface.co/datasets/zhangdav/address-matching-by-pair-type">huggingface.co/datasets/zhangdav/address-matching-by-pair-type</a></li>
